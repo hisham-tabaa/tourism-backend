@@ -1,0 +1,1057 @@
+{
+  "info": {
+    "name": "Tourism System API",
+    "description": "Complete API collection for the Tourism Office Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "employeeToken", "value": "" },
+    { "key": "tripId", "value": "" },
+    { "key": "packageId", "value": "" },
+    { "key": "hotelId", "value": "" },
+    { "key": "transportId", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "paymentId", "value": "" },
+    { "key": "transactionRef", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "destinationId", "value": "" },
+    { "key": "articleId", "value": "" },
+    { "key": "reviewId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if(json.data) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@12345\",\n  \"phone\": \"+963912345678\",\n  \"preferred_language\": \"ar\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if(json.data) {",
+                  "  pm.collectionVariables.set('adminToken', json.data.access_token);",
+                  "  pm.collectionVariables.set('accessToken', json.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@tourism.sy\",\n  \"password\": \"Admin@123456\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Employee)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if(json.data) {",
+                  "  pm.collectionVariables.set('employeeToken', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"employee@tourism.sy\",\n  \"password\": \"Employee@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Customer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if(json.data) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@tourism.sy\",\n  \"password\": \"Customer@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if(json.data) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.access_token);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refresh_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/refresh-token"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Updated\",\n  \"last_name\": \"Name\",\n  \"phone\": \"+963999888777\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        },
+        {
+          "name": "Upload Avatar",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{"key": "avatar", "type": "file", "src": ""}]
+            },
+            "url": "{{baseUrl}}/auth/profile/avatar"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"Customer@123\",\n  \"new_password\": \"NewPass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/change-password"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('categoryId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_ar\": \"رحلات جبلية\",\n  \"name_en\": \"Mountain Tours\",\n  \"description_ar\": \"استمتع بجمال الجبال\",\n  \"description_en\": \"Enjoy the beauty of mountains\",\n  \"icon\": \"mountain\",\n  \"sort_order\": 6\n}"
+            },
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_ar\": \"رحلات جبلية محدثة\",\n  \"name_en\": \"Mountain Tours Updated\"\n}"
+            },
+            "url": "{{baseUrl}}/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/categories/{{categoryId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Destinations",
+      "item": [
+        {
+          "name": "Create Destination",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('destinationId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_ar\": \"القاهرة\",\n  \"name_en\": \"Cairo\",\n  \"country_ar\": \"مصر\",\n  \"country_en\": \"Egypt\",\n  \"country_code\": \"EGY\"\n}"
+            },
+            "url": "{{baseUrl}}/destinations"
+          }
+        },
+        {
+          "name": "Get All Destinations",
+          "request": { "method": "GET", "url": "{{baseUrl}}/destinations" }
+        },
+        {
+          "name": "Get Destination by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/destinations/{{destinationId}}" }
+        },
+        {
+          "name": "Update Destination",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_ar\": \"القاهرة الكبرى\",\n  \"name_en\": \"Greater Cairo\",\n  \"country_ar\": \"مصر\",\n  \"country_en\": \"Egypt\",\n  \"country_code\": \"EGY\"\n}"
+            },
+            "url": "{{baseUrl}}/destinations/{{destinationId}}"
+          }
+        },
+        {
+          "name": "Delete Destination",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/destinations/{{destinationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Create Trip",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('tripId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title_ar\": \"رحلة إلى تدمر\",\n  \"title_en\": \"Trip to Palmyra\",\n  \"description_ar\": \"رحلة ثقافية رائعة إلى مدينة تدمر الأثرية\",\n  \"description_en\": \"Amazing cultural trip to the ancient city of Palmyra\",\n  \"short_description_ar\": \"استكشف آثار تدمر العريقة\",\n  \"short_description_en\": \"Explore the ancient ruins of Palmyra\",\n  \"category_id\": 1,\n  \"destination_id\": 5,\n  \"price\": 150000,\n  \"currency\": \"SYP\",\n  \"discount_price\": 125000,\n  \"duration_days\": 3,\n  \"max_participants\": 25,\n  \"start_date\": \"2026-05-01\",\n  \"end_date\": \"2026-05-03\",\n  \"departure_location_ar\": \"دمشق - ساحة الأمويين\",\n  \"departure_location_en\": \"Damascus - Umayyad Square\",\n  \"included_services_ar\": \"النقل، الإقامة، الوجبات، دليل سياحي\",\n  \"included_services_en\": \"Transport, Accommodation, Meals, Tour Guide\",\n  \"excluded_services_ar\": \"المشتريات الشخصية\",\n  \"excluded_services_en\": \"Personal purchases\",\n  \"cancellation_policy_ar\": \"إلغاء مجاني قبل 7 أيام\",\n  \"cancellation_policy_en\": \"Free cancellation 7 days before\",\n  \"status\": \"published\",\n  \"is_featured\": true,\n  \"programs\": [\n    {\n      \"day_number\": 1,\n      \"title_ar\": \"الانطلاق من دمشق\",\n      \"title_en\": \"Departure from Damascus\",\n      \"description_ar\": \"الانطلاق صباحاً والوصول إلى تدمر\",\n      \"description_en\": \"Morning departure and arrival at Palmyra\",\n      \"meals_included\": {\"breakfast\": true, \"lunch\": true, \"dinner\": true}\n    },\n    {\n      \"day_number\": 2,\n      \"title_ar\": \"جولة في الآثار\",\n      \"title_en\": \"Ruins Tour\",\n      \"description_ar\": \"زيارة معبد بل وقوس النصر\",\n      \"description_en\": \"Visit Temple of Bel and Arch of Triumph\",\n      \"meals_included\": {\"breakfast\": true, \"lunch\": true, \"dinner\": true}\n    },\n    {\n      \"day_number\": 3,\n      \"title_ar\": \"العودة إلى دمشق\",\n      \"title_en\": \"Return to Damascus\",\n      \"description_ar\": \"العودة مع التوقف في مواقع طبيعية\",\n      \"description_en\": \"Return with stops at natural sites\",\n      \"meals_included\": {\"breakfast\": true, \"lunch\": false, \"dinner\": false}\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/trips"
+          }
+        },
+        {
+          "name": "Get All Trips",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trips?page=1&limit=10&status=published",
+              "host": ["{{baseUrl}}"],
+              "path": ["trips"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"},
+                {"key": "status", "value": "published"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Trips (with filters)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/trips?page=1&limit=10&search=تدمر&min_price=100000&max_price=500000&sort_by=price&sort_order=ASC",
+              "host": ["{{baseUrl}}"],
+              "path": ["trips"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"},
+                {"key": "search", "value": "تدمر"},
+                {"key": "min_price", "value": "100000"},
+                {"key": "max_price", "value": "500000"},
+                {"key": "sort_by", "value": "price"},
+                {"key": "sort_order", "value": "ASC"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Featured Trips",
+          "request": { "method": "GET", "url": "{{baseUrl}}/trips/featured?limit=6" }
+        },
+        {
+          "name": "Get Trip by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/trips/{{tripId}}" }
+        },
+        {
+          "name": "Get Trip by Slug",
+          "request": { "method": "GET", "url": "{{baseUrl}}/trips/slug/trip-to-palmyra" }
+        },
+        {
+          "name": "Update Trip",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 140000,\n  \"is_featured\": true\n}"
+            },
+            "url": "{{baseUrl}}/trips/{{tripId}}"
+          }
+        },
+        {
+          "name": "Upload Trip Images",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "images", "type": "file", "src": ""}
+              ]
+            },
+            "url": "{{baseUrl}}/trips/{{tripId}}/images"
+          }
+        },
+        {
+          "name": "Delete Trip Image",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/trips/{{tripId}}/images/1"
+          }
+        },
+        {
+          "name": "Delete Trip",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/trips/{{tripId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hotels",
+      "item": [
+        {
+          "name": "Create Hotel",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('hotelId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name_ar\": \"فندق الشام\",\n  \"name_en\": \"Al-Sham Hotel\",\n  \"description_ar\": \"فندق فاخر في قلب دمشق\",\n  \"description_en\": \"Luxury hotel in the heart of Damascus\",\n  \"destination_id\": 1,\n  \"address_ar\": \"شارع الحمرا، دمشق\",\n  \"address_en\": \"Hamra Street, Damascus\",\n  \"stars\": 5,\n  \"price_per_night\": 50000,\n  \"currency\": \"SYP\",\n  \"amenities\": [\"wifi\", \"pool\", \"spa\", \"restaurant\", \"parking\"],\n  \"contact_phone\": \"+963111234567\",\n  \"contact_email\": \"info@alsham-hotel.sy\",\n  \"total_rooms\": 100,\n  \"available_rooms\": 45\n}"
+            },
+            "url": "{{baseUrl}}/hotels"
+          }
+        },
+        {
+          "name": "Get All Hotels",
+          "request": { "method": "GET", "url": "{{baseUrl}}/hotels?page=1&limit=10" }
+        },
+        {
+          "name": "Get Hotel by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/hotels/{{hotelId}}" }
+        },
+        {
+          "name": "Update Hotel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price_per_night\": 55000,\n  \"available_rooms\": 40\n}"
+            },
+            "url": "{{baseUrl}}/hotels/{{hotelId}}"
+          }
+        },
+        {
+          "name": "Delete Hotel",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/hotels/{{hotelId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transport",
+      "item": [
+        {
+          "name": "Create Transport",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('transportId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"bus\",\n  \"name_ar\": \"حافلة سياحية فاخرة\",\n  \"name_en\": \"Luxury Tourist Bus\",\n  \"description_ar\": \"حافلة مكيفة مع مقاعد مريحة\",\n  \"description_en\": \"Air-conditioned bus with comfortable seats\",\n  \"capacity\": 45,\n  \"price_per_trip\": 200000,\n  \"currency\": \"SYP\",\n  \"company_name\": \"Syrian Transport Co.\",\n  \"contact_phone\": \"+963112223344\"\n}"
+            },
+            "url": "{{baseUrl}}/transports"
+          }
+        },
+        {
+          "name": "Get All Transports",
+          "request": { "method": "GET", "url": "{{baseUrl}}/transports?page=1&limit=10" }
+        },
+        {
+          "name": "Get Transport by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/transports/{{transportId}}" }
+        },
+        {
+          "name": "Update Transport",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price_per_trip\": 220000\n}"
+            },
+            "url": "{{baseUrl}}/transports/{{transportId}}"
+          }
+        },
+        {
+          "name": "Delete Transport",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/transports/{{transportId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Packages",
+      "item": [
+        {
+          "name": "Create Package",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('packageId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title_ar\": \"باقة سوريا الكاملة\",\n  \"title_en\": \"Complete Syria Package\",\n  \"description_ar\": \"باقة سياحية شاملة تغطي أهم المعالم في سوريا\",\n  \"description_en\": \"Comprehensive tourism package covering Syria's top landmarks\",\n  \"price\": 500000,\n  \"currency\": \"SYP\",\n  \"discount_price\": 450000,\n  \"duration_days\": 7,\n  \"start_date\": \"2026-06-01\",\n  \"end_date\": \"2026-06-07\",\n  \"max_participants\": 20,\n  \"included_services_ar\": \"النقل، الإقامة، الوجبات، دليل سياحي، تذاكر الدخول\",\n  \"included_services_en\": \"Transport, Accommodation, Meals, Tour Guide, Entry Tickets\",\n  \"status\": \"published\",\n  \"is_featured\": true,\n  \"trip_ids\": [1],\n  \"hotel_ids\": [{\"hotel_id\": 1, \"nights\": 3}],\n  \"transport_ids\": [{\"transport_id\": 1, \"route_ar\": \"دمشق - تدمر\", \"route_en\": \"Damascus - Palmyra\"}]\n}"
+            },
+            "url": "{{baseUrl}}/packages"
+          }
+        },
+        {
+          "name": "Get All Packages",
+          "request": { "method": "GET", "url": "{{baseUrl}}/packages?page=1&limit=10" }
+        },
+        {
+          "name": "Get Package by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/packages/{{packageId}}" }
+        },
+        {
+          "name": "Update Package",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 480000,\n  \"is_featured\": true\n}"
+            },
+            "url": "{{baseUrl}}/packages/{{packageId}}"
+          }
+        },
+        {
+          "name": "Delete Package",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/packages/{{packageId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking (Trip)",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('bookingId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookable_type\": \"trip\",\n  \"bookable_id\": 1,\n  \"participants\": 2,\n  \"notes\": \"نحتاج غرفة مزدوجة\",\n  \"passenger_details\": [\n    {\"name\": \"محمد أحمد\", \"phone\": \"+963912345678\", \"id_number\": \"12345678\"},\n    {\"name\": \"سارة أحمد\", \"phone\": \"+963912345679\", \"id_number\": \"12345679\"}\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Create Booking (Package)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookable_type\": \"package\",\n  \"bookable_id\": 1,\n  \"participants\": 1\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/bookings/my?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Get All Bookings (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/bookings?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Confirm Booking (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status"
+          }
+        },
+        {
+          "name": "Cancel Booking (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"cancellation_reason\": \"تم إلغاء الرحلة بسبب سوء الأحوال الجوية\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments (SamaPay)",
+      "item": [
+        {
+          "name": "Initiate Payment",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) { pm.collectionVariables.set('paymentId', json.data.payment_id); pm.collectionVariables.set('transactionRef', json.data.transaction_ref); }"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/payments/initiate/{{bookingId}}"
+          }
+        },
+        {
+          "name": "SamaPay Callback (Success)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTransaction\": \"{{transactionRef}}\",\n  \"transactionStat\": \"S\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/samapay/callback"
+          }
+        },
+        {
+          "name": "SamaPay Callback (Failure)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTransaction\": \"{{transactionRef}}\",\n  \"transactionStat\": \"F\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/samapay/callback"
+          }
+        },
+        {
+          "name": "Get Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/payments/status/{{transactionRef}}"
+          }
+        },
+        {
+          "name": "Get All Payments (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/payments?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Process Refund (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 250000,\n  \"reason\": \"طلب العميل إلغاء الحجز\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/{{paymentId}}/refund"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Create Review",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('reviewId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewable_type\": \"trip\",\n  \"reviewable_id\": 1,\n  \"rating\": 5,\n  \"comment\": \"رحلة رائعة! خدمة ممتازة وتنظيم مثالي\"\n}"
+            },
+            "url": "{{baseUrl}}/reviews"
+          }
+        },
+        {
+          "name": "Get Reviews for Trip",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reviews/trip/1?page=1&limit=10" }
+        },
+        {
+          "name": "Get Reviews for Package",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reviews/package/1?page=1&limit=10" }
+        },
+        {
+          "name": "Get All Reviews (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/reviews?page=1&limit=10&status=pending"
+          }
+        },
+        {
+          "name": "Approve Review (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"admin_reply\": \"شكراً لك! سعداء بتجربتك الرائعة\"\n}"
+            },
+            "url": "{{baseUrl}}/reviews/{{reviewId}}/status"
+          }
+        },
+        {
+          "name": "Reject Review (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\"\n}"
+            },
+            "url": "{{baseUrl}}/reviews/{{reviewId}}/status"
+          }
+        },
+        {
+          "name": "Delete Review (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/reviews/{{reviewId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "Toggle Favorite (Add/Remove)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"favorable_type\": \"trip\",\n  \"favorable_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/favorites/toggle"
+          }
+        },
+        {
+          "name": "Get My Favorites",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/favorites/my?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Check if Favorite",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/favorites/check/trip/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/notifications?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Unread Count",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/notifications/unread-count"
+          }
+        },
+        {
+          "name": "Mark Notification as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/notifications/1/read"
+          }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/notifications/read-all"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "Create Article",
+          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('articleId', json.data.id);"]}}],
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title_ar\": \"أفضل 10 وجهات سياحية في سوريا\",\n  \"title_en\": \"Top 10 Tourist Destinations in Syria\",\n  \"content_ar\": \"سوريا بلد غني بالتاريخ والثقافة...\",\n  \"content_en\": \"Syria is a country rich in history and culture...\",\n  \"excerpt_ar\": \"اكتشف أجمل الوجهات السياحية\",\n  \"excerpt_en\": \"Discover the most beautiful tourist destinations\",\n  \"status\": \"published\"\n}"
+            },
+            "url": "{{baseUrl}}/articles"
+          }
+        },
+        {
+          "name": "Get All Articles",
+          "request": { "method": "GET", "url": "{{baseUrl}}/articles?page=1&limit=10" }
+        },
+        {
+          "name": "Get Article by Slug",
+          "request": { "method": "GET", "url": "{{baseUrl}}/articles/slug/top-10-tourist-destinations-in-syria" }
+        },
+        {
+          "name": "Get Article by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/articles/{{articleId}}" }
+        },
+        {
+          "name": "Update Article",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title_ar\": \"أفضل 10 وجهات سياحية في سوريا - محدث\",\n  \"title_en\": \"Top 10 Tourist Destinations in Syria - Updated\"\n}"
+            },
+            "url": "{{baseUrl}}/articles/{{articleId}}"
+          }
+        },
+        {
+          "name": "Delete Article",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/articles/{{articleId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=10&role=customer"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users/3"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"employee\",\n  \"is_active\": true\n}"
+            },
+            "url": "{{baseUrl}}/admin/users/3"
+          }
+        },
+        {
+          "name": "Toggle User Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/users/3/toggle-status"
+          }
+        },
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/audit-logs?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Revenue Report",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/reports/revenue?group_by=month"
+          }
+        },
+        {
+          "name": "Booking Report",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/reports/bookings"
+          }
+        },
+        {
+          "name": "CRM - Customer Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/admin/crm/customers/3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "API Health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    }
+  ]
+}

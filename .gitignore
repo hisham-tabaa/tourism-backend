@@ -1,0 +1,11 @@
+node_modules/
+logs/
+uploads/trips/*
+uploads/hotels/*
+uploads/articles/*
+uploads/avatars/*
+!uploads/**/.gitkeep
+.env
+*.log
+.claude/
+ANN/
