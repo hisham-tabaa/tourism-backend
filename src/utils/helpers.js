@@ -1,4 +1,6 @@
 const crypto = require('crypto');
+const fs = require('fs/promises');
+const path = require('path');
 
 const generateTransactionRef = () => {
   const prefix = 'TXN';
@@ -35,9 +37,23 @@ const buildPaginationResponse = (data, total, page, limit) => {
   };
 };
 
+// Removes a locally-stored upload (e.g. "/uploads/hotels/abc.jpg").
+// External URLs and values outside the given folder are left untouched;
+// basename() guards against path traversal in stored values.
+const deleteUploadedImage = async (imageUrl, folder) => {
+  if (!imageUrl || !imageUrl.startsWith(`/uploads/${folder}/`)) return;
+  const filename = path.basename(imageUrl);
+  try {
+    await fs.unlink(path.join('uploads', folder, filename));
+  } catch (_) {
+    // file already gone — nothing to clean up
+  }
+};
+
 module.exports = {
   generateTransactionRef,
   generateBookingRef,
   paginate,
   buildPaginationResponse,
+  deleteUploadedImage,
 };

@@ -1,12 +1,15 @@
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
 const { v4: uuidv4 } = require('uuid');
 const ApiError = require('../utils/ApiError');
 
 const createStorage = (folder) => {
   return multer.diskStorage({
     destination: (req, file, cb) => {
-      cb(null, path.join('uploads', folder));
+      const dir = path.join('uploads', folder);
+      fs.mkdirSync(dir, { recursive: true });
+      cb(null, dir);
     },
     filename: (req, file, cb) => {
       const ext = path.extname(file.originalname);

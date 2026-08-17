@@ -27,4 +27,18 @@ router.delete('/:id',
   destinationController.delete
 );
 
+// Image management
+router.post('/:id/image',
+  authenticate, authorize('admin'),
+  uploadSingleImage('destinations'),
+  auditLog('UPDATE', 'Destination'),
+  destinationController.uploadImage
+);
+
+router.delete('/:id/image',
+  authenticate, authorize('admin'),
+  auditLog('UPDATE', 'Destination'),
+  destinationController.deleteImage
+);
+
 module.exports = router;

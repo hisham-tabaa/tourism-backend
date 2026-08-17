@@ -11,6 +11,11 @@ const errorHandler = (err, req, res, _next) => {
     error.stack = err.stack;
   }
 
+  // Multer upload errors (wrong field name, file too large, ...) — client mistakes, not server faults
+  if (err.name === 'MulterError') {
+    error = ApiError.badRequest(err.field ? `${err.message}: ${err.field}` : err.message);
+  }
+
   // Sequelize errors
   if (err.name === 'SequelizeValidationError') {
     const errors = err.errors.map((e) => ({ field: e.path, message: e.message }));

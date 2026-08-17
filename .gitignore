@@ -2,6 +2,7 @@ node_modules/
 logs/
 uploads/trips/*
 uploads/hotels/*
+uploads/destinations/*
 uploads/articles/*
 uploads/avatars/*
 !uploads/**/.gitkeep

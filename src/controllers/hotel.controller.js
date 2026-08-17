@@ -1,6 +1,7 @@
+const fs = require('fs/promises');
 const { Hotel, Destination } = require('../models');
 const ApiError = require('../utils/ApiError');
-const { paginate, buildPaginationResponse } = require('../utils/helpers');
+const { paginate, buildPaginationResponse, deleteUploadedImage } = require('../utils/helpers');
 const { Op } = require('sequelize');
 
 exports.create = async (req, res, next) => {
@@ -66,8 +67,45 @@ exports.delete = async (req, res, next) => {
   try {
     const hotel = await Hotel.findByPk(req.params.id);
     if (!hotel) throw ApiError.notFound('Hotel not found');
+    const oldImage = hotel.image;
     await hotel.destroy();
+    await deleteUploadedImage(oldImage, 'hotels');
     res.json({ success: true, message: 'Hotel deleted' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.uploadImage = async (req, res, next) => {
+  try {
+    if (!req.file) {
+      throw ApiError.badRequest('No file uploaded. Send the image as form-data with field name "image"');
+    }
+    const hotel = await Hotel.findByPk(req.params.id);
+    if (!hotel) {
+      // multer already wrote the file to disk — remove the orphan
+      await fs.unlink(req.file.path).catch(() => {});
+      throw ApiError.notFound('Hotel not found');
+    }
+    await deleteUploadedImage(hotel.image, 'hotels');
+    const imageUrl = `/uploads/hotels/${req.file.filename}`;
+    await hotel.update({ image: imageUrl });
+    req.body = { image: imageUrl }; // audit middleware records req.body as new_values
+    res.json({ success: true, message: 'Hotel image uploaded', data: hotel });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.deleteImage = async (req, res, next) => {
+  try {
+    const hotel = await Hotel.findByPk(req.params.id);
+    if (!hotel) throw ApiError.notFound('Hotel not found');
+    if (!hotel.image) throw ApiError.notFound('Hotel has no image');
+    await deleteUploadedImage(hotel.image, 'hotels');
+    await hotel.update({ image: null });
+    req.body = { image: null }; // audit middleware records req.body as new_values
+    res.json({ success: true, message: 'Hotel image deleted', data: hotel });
   } catch (error) {
     next(error);
   }

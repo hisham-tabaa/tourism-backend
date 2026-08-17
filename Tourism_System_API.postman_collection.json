@@ -318,6 +318,28 @@
           }
         },
         {
+          "name": "Upload Destination Image",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "image", "type": "file", "src": [], "description": "Image file (jpg, png, gif, webp) — max 5MB"}
+              ]
+            },
+            "url": "{{baseUrl}}/destinations/{{destinationId}}/image"
+          }
+        },
+        {
+          "name": "Delete Destination Image",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/destinations/{{destinationId}}/image"
+          }
+        },
+        {
           "name": "Delete Destination",
           "request": {
             "method": "DELETE",
@@ -481,6 +503,28 @@
               "raw": "{\n  \"price_per_night\": 55000,\n  \"available_rooms\": 40\n}"
             },
             "url": "{{baseUrl}}/hotels/{{hotelId}}"
+          }
+        },
+        {
+          "name": "Upload Hotel Image",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "image", "type": "file", "src": [], "description": "Image file (jpg, png, gif, webp) — max 5MB"}
+              ]
+            },
+            "url": "{{baseUrl}}/hotels/{{hotelId}}/image"
+          }
+        },
+        {
+          "name": "Delete Hotel Image",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "url": "{{baseUrl}}/hotels/{{hotelId}}/image"
           }
         },
         {

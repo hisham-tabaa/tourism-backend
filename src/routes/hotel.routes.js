@@ -32,4 +32,20 @@ router.delete('/:id',
   hotelController.delete
 );
 
+// Image management
+router.post('/:id/image',
+  authenticate, authorize('admin', 'employee'),
+  uploadSingleImage('hotels'),
+  captureOldValues(Hotel),
+  auditLog('UPDATE', 'Hotel'),
+  hotelController.uploadImage
+);
+
+router.delete('/:id/image',
+  authenticate, authorize('admin', 'employee'),
+  captureOldValues(Hotel),
+  auditLog('UPDATE', 'Hotel'),
+  hotelController.deleteImage
+);
+
 module.exports = router;
