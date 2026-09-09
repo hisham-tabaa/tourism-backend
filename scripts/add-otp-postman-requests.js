@@ -1,30 +1,59 @@
-// One-off: appends the OTP auth requests to the Auth folder of the Postman collection.
+// One-off: splices the OTP auth requests into the Auth folder of the Postman collection.
+// Works on the raw file text (not JSON.parse/stringify) so the rest of the file is left
+// byte-for-byte unchanged; only the new items are inserted.
 const fs = require('fs');
 const path = require('path');
 
 const file = path.join(__dirname, '..', 'Tourism_System_API.postman_collection.json');
-const collection = JSON.parse(fs.readFileSync(file, 'utf8'));
-const auth = collection.item.find((i) => i.name === 'Auth');
+const original = fs.readFileSync(file, 'utf8');
 
-const jsonRequest = (name, urlPath, body) => ({
-  name,
-  request: {
-    method: 'POST',
-    header: [{ key: 'Content-Type', value: 'application/json' }],
-    body: { mode: 'raw', raw: JSON.stringify(body, null, 2) },
-    url: { raw: `{{baseUrl}}${urlPath}`, host: ['{{baseUrl}}'], path: urlPath.split('/').filter(Boolean) },
-  },
-});
+if (original.includes('"name": "Verify Email (OTP)"')) {
+  console.log('Already present — nothing to do');
+  process.exit(0);
+}
 
-const additions = [
-  jsonRequest('Verify Email (OTP)', '/auth/verify-email', { email: '{{customerEmail}}', code: '123456' }),
-  jsonRequest('Resend Verification Code', '/auth/resend-verification', { email: '{{customerEmail}}' }),
-  jsonRequest('Forgot Password', '/auth/forgot-password', { email: '{{customerEmail}}' }),
-  jsonRequest('Reset Password (OTP)', '/auth/reset-password', { email: '{{customerEmail}}', code: '123456', password: 'NewPassw0rd!' }),
+const eol = original.includes('\r\n') ? '\r\n' : '\n';
+
+const requests = [
+  { name: 'Verify Email (OTP)', urlPath: '/auth/verify-email', body: { email: 'customer@tourism.sy', code: '123456' } },
+  { name: 'Resend Verification Code', urlPath: '/auth/resend-verification', body: { email: 'customer@tourism.sy' } },
+  { name: 'Forgot Password', urlPath: '/auth/forgot-password', body: { email: 'customer@tourism.sy' } },
+  { name: 'Reset Password (OTP)', urlPath: '/auth/reset-password', body: { email: 'customer@tourism.sy', code: '123456', password: 'NewPassw0rd!' } },
 ];
 
-for (const req of additions) {
-  if (!auth.item.some((i) => i.name === req.name)) auth.item.push(req);
-}
-fs.writeFileSync(file, JSON.stringify(collection, null, 2) + '\n');
+// Renders one Auth item, matching the file's existing style (8-space item indent, compact
+// one-line header array, plain string url) — see the "Change Password" item for reference.
+const renderItem = ({ name, urlPath, body }) => [
+  '        {',
+  `          "name": "${name}",`,
+  '          "request": {',
+  '            "method": "POST",',
+  '            "header": [{"key": "Content-Type", "value": "application/json"}],',
+  '            "body": {',
+  '              "mode": "raw",',
+  `              "raw": ${JSON.stringify(JSON.stringify(body, null, 2))}`,
+  '            },',
+  `            "url": "{{baseUrl}}${urlPath}"`,
+  '          }',
+  '        }',
+].join('\n');
+
+const block = requests.map(renderItem).join(',\n');
+
+const logoutIdx = original.indexOf('"name": "Logout"');
+if (logoutIdx === -1) throw new Error('Could not find the "Logout" request in the Auth folder');
+
+// The closing brace of the Logout item itself (not its nested "request" object) is the
+// first "\n        }" (newline + 8-space indent + brace) after the Logout name.
+const closeMarker = '\n        }';
+const closeIdx = original.indexOf(closeMarker, logoutIdx);
+if (closeIdx === -1) throw new Error('Could not find the end of the "Logout" item');
+const insertAt = closeIdx + closeMarker.length;
+
+const insertion = (',\n' + block).split('\n').join(eol);
+const updated = original.slice(0, insertAt) + insertion + original.slice(insertAt);
+
+fs.writeFileSync(file, updated);
+
+const auth = JSON.parse(updated).item.find((i) => i.name === 'Auth');
 console.log('Auth folder now has', auth.item.length, 'requests');
