@@ -1,0 +1,17 @@
+node_modules
+logs
+uploads
+.env
+.env.*
+!.env.example
+.git
+docs
+scripts
+tests
+*.pdf
+*.md
+!README.md
+Tourism_System_API.postman_collection.json
+docker-compose.yml
+Dockerfile
+.dockerignore
