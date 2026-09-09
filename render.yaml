@@ -1,0 +1,95 @@
+# Render blueprint: web service (Docker) + managed MySQL.
+# Import from the Render dashboard: New → Blueprint → pick this repo.
+# Values marked sync:false must be filled in the dashboard — never commit secrets.
+services:
+  - type: web
+    name: tourism-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: uploads
+      mountPath: /app/uploads
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+
+      # ── Database (from the MySQL instance below) ──
+      - key: DB_HOST
+        fromDatabase: { name: tourism-mysql, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: tourism-mysql, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: tourism-mysql, property: database }
+      - key: DB_USER
+        fromDatabase: { name: tourism-mysql, property: user }
+      - key: DB_PASS
+        fromDatabase: { name: tourism-mysql, property: password }
+
+      # ── JWT (generated once by Render, never shown in git) ──
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+
+      # ── App URLs — set FRONTEND_URL to the site that calls this API ──
+      - key: APP_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+      # ── Email (Gmail app password) ──
+      - key: EMAIL_DRIVER
+        value: smtp
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+      # ── SamaPay Merchant Kit (test values; swap for production ones) ──
+      - key: SAMAPAY_MERCHANT_KIT_URL
+        value: https://ecomtst.samapay.sy:8080/ss-ecom-merchant-kit/buyForm/completeTransaction
+      - key: SAMAPAY_PSP_ID
+        value: PSP_001
+      - key: SAMAPAY_MPI_ID
+        value: mpi-test
+      - key: SAMAPAY_CARD_ACCEPTOR
+        value: "99000721"
+      - key: SAMAPAY_MERCHANT_KIT_ID
+        value: mki-test
+      - key: SAMAPAY_MCC
+        value: "3505"
+      - key: SAMAPAY_AUTH_TOKEN
+        sync: false
+      # Set to https://<this-service>.onrender.com/api/payments/samapay/callback
+      - key: SAMAPAY_CALLBACK_URL
+        sync: false
+      - key: SAMAPAY_REDIRECT_URL
+        sync: false
+      - key: SAMAPAY_ALLOWED_IPS
+        sync: false
+      - key: SAMAPAY_FALLBACK_BUYER_IP
+        value: 5.134.255.20
+      - key: PAYMENT_TIMEOUT_CHECK_MS
+        value: "300000"
+
+      - key: MAX_FILE_SIZE
+        value: "5242880"
+
+databases:
+  - name: tourism-mysql
+    plan: starter

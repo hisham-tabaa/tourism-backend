@@ -7,6 +7,8 @@ uploads/articles/*
 uploads/avatars/*
 !uploads/**/.gitkeep
 .env
+.env.*
+!.env.example
 *.log
 .claude/
 ANN/
