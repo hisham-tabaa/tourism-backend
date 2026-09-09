@@ -91,8 +91,10 @@ const authLimiter = rateLimit({
   max: 20,
   message: { success: false, message: 'Too many auth attempts, please try again later' },
 });
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
+[
+  '/api/auth/login', '/api/auth/register', '/api/auth/verify-email',
+  '/api/auth/resend-verification', '/api/auth/forgot-password', '/api/auth/reset-password',
+].forEach((path) => app.use(path, authLimiter));
 
 // ── Body Parsing ──
 app.use(express.json({ limit: '10mb' }));

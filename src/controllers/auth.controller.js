@@ -2,15 +2,11 @@ const authService = require('../services/auth.service');
 
 exports.register = async (req, res, next) => {
   try {
-    const result = await authService.register(req.body);
+    const { user } = await authService.register(req.body);
     res.status(201).json({
       success: true,
-      message: 'Registration successful',
-      data: {
-        user: result.user,
-        access_token: result.accessToken,
-        refresh_token: result.refreshToken,
-      },
+      message: 'Verification code sent',
+      data: { email: user.email, requires_verification: true },
     });
   } catch (error) {
     next(error);
@@ -94,6 +90,50 @@ exports.updateAvatar = async (req, res, next) => {
     const avatarUrl = `/uploads/avatars/${req.file.filename}`;
     const user = await authService.updateProfile(req.user.id, { avatar: avatarUrl });
     res.json({ success: true, message: 'Avatar updated', data: user });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.verifyEmail = async (req, res, next) => {
+  try {
+    const result = await authService.verifyEmail(req.body.email, req.body.code);
+    res.json({
+      success: true,
+      message: 'Email verified',
+      data: {
+        user: result.user,
+        access_token: result.accessToken,
+        refresh_token: result.refreshToken,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.resendVerification = async (req, res, next) => {
+  try {
+    await authService.resendVerification(req.body.email);
+    res.json({ success: true, message: 'If the account exists and is not verified, a new code has been sent' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.forgotPassword = async (req, res, next) => {
+  try {
+    await authService.forgotPassword(req.body.email);
+    res.json({ success: true, message: 'If the account exists, a reset code has been sent' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.resetPassword = async (req, res, next) => {
+  try {
+    await authService.resetPassword(req.body.email, req.body.code, req.body.password);
+    res.json({ success: true, message: 'Password reset successfully' });
   } catch (error) {
     next(error);
   }
