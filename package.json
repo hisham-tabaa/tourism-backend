@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
-    "seed": "node src/seeders/seed.js"
+    "seed": "node src/seeders/seed.js",
+    "test": "node --test tests/"
   },
   "keywords": [
     "tourism",
@@ -33,6 +34,7 @@
     "morgan": "^1.10.1",
     "multer": "^1.4.4",
     "mysql2": "^3.22.0",
+    "nodemailer": "^7.0.13",
     "redis": "^5.12.1",
     "sequelize": "^6.37.8",
     "slugify": "^1.6.9",
