@@ -46,9 +46,9 @@
 Run:
 ```bash
 npm install nodemailer@^7
-npm pkg set scripts.test="node --test tests/"
+npm pkg set scripts.test="node --test"
 ```
-Expected: `package.json` now has `"test": "node --test tests/"` and `"nodemailer": "^7.x.x"` under dependencies.
+Expected: `package.json` now has `"test": "node --test"` and `"nodemailer": "^7.x.x"` under dependencies.
 
 - [ ] **Step 2: Write the failing test**
 
@@ -308,9 +308,9 @@ class OtpService {
   async issue(user, purpose) {
     const latest = await OtpCode.findOne({
       where: { user_id: user.id, purpose, consumed_at: null },
-      order: [['created_at', 'DESC']],
+      order: [['createdAt', 'DESC']], // Sequelize attribute name; the column is created_at
     });
-    if (latest && Date.now() - new Date(latest.created_at).getTime() < RESEND_COOLDOWN_MS) {
+    if (latest && Date.now() - new Date(latest.createdAt).getTime() < RESEND_COOLDOWN_MS) {
       throw ApiError.tooMany('Please wait before requesting another code');
     }
 
@@ -332,7 +332,7 @@ class OtpService {
   async verify(user, purpose, code) {
     const record = await OtpCode.findOne({
       where: { user_id: user.id, purpose, consumed_at: null },
-      order: [['created_at', 'DESC']],
+      order: [['createdAt', 'DESC']], // Sequelize attribute name; the column is created_at
     });
     if (!record || isExpired(record) || record.attempts >= MAX_ATTEMPTS) {
       throw ApiError.badRequest(INVALID_MESSAGE);
@@ -340,7 +340,8 @@ class OtpService {
 
     const matches = await bcrypt.compare(String(code), record.code_hash);
     if (!matches) {
-      await record.update({ attempts: record.attempts + 1 });
+      // Atomic SQL increment: concurrent wrong guesses must each count toward MAX_ATTEMPTS.
+      await record.increment('attempts');
       throw ApiError.badRequest(INVALID_MESSAGE);
     }
 
@@ -364,20 +365,21 @@ const otp = require('./src/services/otp.service');
   const user = await User.findOne({ where: { email: 'customer@tourism.sy' } });
   const code = await otp.issue(user, 'verify_email');
   console.log('code', code);
+  await otp.issue(user, 'verify_email').catch(e => console.log('cooldown ->', e.statusCode, e.message));
   await otp.verify(user, 'verify_email', '000000').catch(e => console.log('wrong ->', e.statusCode, e.message));
   console.log('right ->', await otp.verify(user, 'verify_email', code));
   await otp.verify(user, 'verify_email', code).catch(e => console.log('reuse ->', e.statusCode, e.message));
-  await otp.issue(user, 'verify_email').catch(e => console.log('cooldown ->', e.statusCode, e.message));
   process.exit(0);
 })();"
 ```
+The cooldown is checked immediately after the first `issue` — a successful `verify` consumes the code, and the cooldown (by design) only looks at non-consumed codes. If the very first `issue` throws 429, a previous run left a fresh code: wait 60 s and rerun.
 Expected output (code differs):
 ```
 code 483920
+cooldown -> 429 Please wait before requesting another code
 wrong -> 400 Invalid or expired code
 right -> true
 reuse -> 400 Invalid or expired code
-cooldown -> 429 Please wait before requesting another code
 ```
 
 - [ ] **Step 3: Commit**
