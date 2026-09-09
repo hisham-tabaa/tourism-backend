@@ -5,23 +5,74 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:5000/api" },
-    { "key": "accessToken", "value": "" },
-    { "key": "refreshToken", "value": "" },
-    { "key": "adminToken", "value": "" },
-    { "key": "employeeToken", "value": "" },
-    { "key": "tripId", "value": "" },
-    { "key": "packageId", "value": "" },
-    { "key": "hotelId", "value": "" },
-    { "key": "transportId", "value": "" },
-    { "key": "bookingId", "value": "" },
-    { "key": "paymentId", "value": "" },
-    { "key": "transactionRef", "value": "" },
-    { "key": "categoryId", "value": "" },
-    { "key": "destinationId", "value": "" },
-    { "key": "articleId", "value": "" },
-    { "key": "reviewId", "value": "" },
-    { "key": "userId", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "employeeToken",
+      "value": ""
+    },
+    {
+      "key": "tripId",
+      "value": ""
+    },
+    {
+      "key": "packageId",
+      "value": ""
+    },
+    {
+      "key": "hotelId",
+      "value": ""
+    },
+    {
+      "key": "transportId",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "transactionRef",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "destinationId",
+      "value": ""
+    },
+    {
+      "key": "articleId",
+      "value": ""
+    },
+    {
+      "key": "reviewId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    }
   ],
   "item": [
     {
@@ -45,7 +96,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@12345\",\n  \"phone\": \"+963912345678\",\n  \"preferred_language\": \"ar\"\n}"
@@ -72,7 +128,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"admin@tourism.sy\",\n  \"password\": \"Admin@123456\"\n}"
@@ -97,7 +158,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"employee@tourism.sy\",\n  \"password\": \"Employee@123\"\n}"
@@ -123,7 +189,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"customer@tourism.sy\",\n  \"password\": \"Customer@123\"\n}"
@@ -149,7 +220,12 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"refresh_token\": \"{{refreshToken}}\"\n}"
@@ -161,7 +237,12 @@
           "name": "Get Profile",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/auth/profile"
           }
         },
@@ -170,8 +251,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -184,10 +271,21 @@
           "name": "Upload Avatar",
           "request": {
             "method": "PUT",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
-              "formdata": [{"key": "avatar", "type": "file", "src": ""}]
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
             },
             "url": "{{baseUrl}}/auth/profile/avatar"
           }
@@ -197,8 +295,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -211,8 +315,117 @@
           "name": "Logout",
           "request": {
             "method": "POST",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/auth/logout"
+          }
+        },
+        {
+          "name": "Verify Email (OTP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"code\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/verify-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "verify-email"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resend Verification Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/resend-verification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "resend-verification"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reset Password (OTP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"code\": \"123456\",\n  \"password\": \"NewPassw0rd!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/reset-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
           }
         }
       ]
@@ -222,12 +435,27 @@
       "item": [
         {
           "name": "Create Category",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('categoryId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('categoryId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -255,8 +483,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -269,7 +503,12 @@
           "name": "Delete Category",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/categories/{{categoryId}}"
           }
         }
@@ -280,12 +519,27 @@
       "item": [
         {
           "name": "Create Destination",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('destinationId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('destinationId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -296,19 +550,31 @@
         },
         {
           "name": "Get All Destinations",
-          "request": { "method": "GET", "url": "{{baseUrl}}/destinations" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/destinations"
+          }
         },
         {
           "name": "Get Destination by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/destinations/{{destinationId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/destinations/{{destinationId}}"
+          }
         },
         {
           "name": "Update Destination",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -321,11 +587,21 @@
           "name": "Upload Destination Image",
           "request": {
             "method": "POST",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                {"key": "image", "type": "file", "src": [], "description": "Image file (jpg, png, gif, webp) — max 5MB"}
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Image file (jpg, png, gif, webp) — max 5MB"
+                }
               ]
             },
             "url": "{{baseUrl}}/destinations/{{destinationId}}/image"
@@ -335,7 +611,12 @@
           "name": "Delete Destination Image",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/destinations/{{destinationId}}/image"
           }
         },
@@ -343,7 +624,12 @@
           "name": "Delete Destination",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/destinations/{{destinationId}}"
           }
         }
@@ -354,12 +640,27 @@
       "item": [
         {
           "name": "Create Trip",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('tripId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('tripId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -374,12 +675,25 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/trips?page=1&limit=10&status=published",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ],
               "query": [
-                {"key": "page", "value": "1"},
-                {"key": "limit", "value": "10"},
-                {"key": "status", "value": "published"}
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "published"
+                }
               ]
             }
           }
@@ -390,39 +704,79 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/trips?page=1&limit=10&search=تدمر&min_price=100000&max_price=500000&sort_by=price&sort_order=ASC",
-              "host": ["{{baseUrl}}"],
-              "path": ["trips"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trips"
+              ],
               "query": [
-                {"key": "page", "value": "1"},
-                {"key": "limit", "value": "10"},
-                {"key": "search", "value": "تدمر"},
-                {"key": "min_price", "value": "100000"},
-                {"key": "max_price", "value": "500000"},
-                {"key": "sort_by", "value": "price"},
-                {"key": "sort_order", "value": "ASC"}
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "search",
+                  "value": "تدمر"
+                },
+                {
+                  "key": "min_price",
+                  "value": "100000"
+                },
+                {
+                  "key": "max_price",
+                  "value": "500000"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "price"
+                },
+                {
+                  "key": "sort_order",
+                  "value": "ASC"
+                }
               ]
             }
           }
         },
         {
           "name": "Get Featured Trips",
-          "request": { "method": "GET", "url": "{{baseUrl}}/trips/featured?limit=6" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/featured?limit=6"
+          }
         },
         {
           "name": "Get Trip by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/trips/{{tripId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/{{tripId}}"
+          }
         },
         {
           "name": "Get Trip by Slug",
-          "request": { "method": "GET", "url": "{{baseUrl}}/trips/slug/trip-to-palmyra" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/trips/slug/trip-to-palmyra"
+          }
         },
         {
           "name": "Update Trip",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -435,11 +789,20 @@
           "name": "Upload Trip Images",
           "request": {
             "method": "POST",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                {"key": "images", "type": "file", "src": ""}
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": ""
+                }
               ]
             },
             "url": "{{baseUrl}}/trips/{{tripId}}/images"
@@ -449,7 +812,12 @@
           "name": "Delete Trip Image",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/trips/{{tripId}}/images/1"
           }
         },
@@ -457,7 +825,12 @@
           "name": "Delete Trip",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/trips/{{tripId}}"
           }
         }
@@ -468,12 +841,27 @@
       "item": [
         {
           "name": "Create Hotel",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('hotelId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('hotelId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -484,19 +872,31 @@
         },
         {
           "name": "Get All Hotels",
-          "request": { "method": "GET", "url": "{{baseUrl}}/hotels?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/hotels?page=1&limit=10"
+          }
         },
         {
           "name": "Get Hotel by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/hotels/{{hotelId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/hotels/{{hotelId}}"
+          }
         },
         {
           "name": "Update Hotel",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -509,11 +909,21 @@
           "name": "Upload Hotel Image",
           "request": {
             "method": "POST",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                {"key": "image", "type": "file", "src": [], "description": "Image file (jpg, png, gif, webp) — max 5MB"}
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Image file (jpg, png, gif, webp) — max 5MB"
+                }
               ]
             },
             "url": "{{baseUrl}}/hotels/{{hotelId}}/image"
@@ -523,7 +933,12 @@
           "name": "Delete Hotel Image",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/hotels/{{hotelId}}/image"
           }
         },
@@ -531,7 +946,12 @@
           "name": "Delete Hotel",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/hotels/{{hotelId}}"
           }
         }
@@ -542,12 +962,27 @@
       "item": [
         {
           "name": "Create Transport",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('transportId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('transportId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -558,19 +993,31 @@
         },
         {
           "name": "Get All Transports",
-          "request": { "method": "GET", "url": "{{baseUrl}}/transports?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/transports?page=1&limit=10"
+          }
         },
         {
           "name": "Get Transport by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/transports/{{transportId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/transports/{{transportId}}"
+          }
         },
         {
           "name": "Update Transport",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -583,7 +1030,12 @@
           "name": "Delete Transport",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/transports/{{transportId}}"
           }
         }
@@ -594,12 +1046,27 @@
       "item": [
         {
           "name": "Create Package",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('packageId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('packageId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -610,19 +1077,31 @@
         },
         {
           "name": "Get All Packages",
-          "request": { "method": "GET", "url": "{{baseUrl}}/packages?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/packages?page=1&limit=10"
+          }
         },
         {
           "name": "Get Package by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/packages/{{packageId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/packages/{{packageId}}"
+          }
         },
         {
           "name": "Update Package",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -635,7 +1114,12 @@
           "name": "Delete Package",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/packages/{{packageId}}"
           }
         }
@@ -646,12 +1130,27 @@
       "item": [
         {
           "name": "Create Booking (Trip)",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('bookingId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('bookingId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -665,8 +1164,14 @@
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -679,7 +1184,12 @@
           "name": "Get My Bookings",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/bookings/my?page=1&limit=10"
           }
         },
@@ -687,7 +1197,12 @@
           "name": "Get Booking by ID",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/bookings/{{bookingId}}"
           }
         },
@@ -695,7 +1210,12 @@
           "name": "Get All Bookings (Admin)",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/bookings?page=1&limit=10"
           }
         },
@@ -704,8 +1224,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -719,8 +1245,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -736,10 +1268,24 @@
       "item": [
         {
           "name": "Initiate Payment",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) { pm.collectionVariables.set('paymentId', json.data.payment_id); pm.collectionVariables.set('transactionRef', json.data.transaction_ref); }"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) { pm.collectionVariables.set('paymentId', json.data.payment_id); pm.collectionVariables.set('transactionRef', json.data.transaction_ref); }"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/payments/initiate/{{bookingId}}"
           }
         },
@@ -747,7 +1293,12 @@
           "name": "SamaPay Callback (Success)",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"idTransaction\": \"{{transactionRef}}\",\n  \"transactionStat\": \"S\"\n}"
@@ -759,7 +1310,12 @@
           "name": "SamaPay Callback (Failure)",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"idTransaction\": \"{{transactionRef}}\",\n  \"transactionStat\": \"F\"\n}"
@@ -771,7 +1327,12 @@
           "name": "Get Payment Status",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/payments/status/{{transactionRef}}"
           }
         },
@@ -779,7 +1340,12 @@
           "name": "Get All Payments (Admin)",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/payments?page=1&limit=10"
           }
         },
@@ -788,8 +1354,14 @@
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -805,12 +1377,27 @@
       "item": [
         {
           "name": "Create Review",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('reviewId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('reviewId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -821,17 +1408,28 @@
         },
         {
           "name": "Get Reviews for Trip",
-          "request": { "method": "GET", "url": "{{baseUrl}}/reviews/trip/1?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reviews/trip/1?page=1&limit=10"
+          }
         },
         {
           "name": "Get Reviews for Package",
-          "request": { "method": "GET", "url": "{{baseUrl}}/reviews/package/1?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reviews/package/1?page=1&limit=10"
+          }
         },
         {
           "name": "Get All Reviews (Admin)",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/reviews?page=1&limit=10&status=pending"
           }
         },
@@ -840,8 +1438,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -855,8 +1459,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -869,7 +1479,12 @@
           "name": "Delete Review (Admin)",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/reviews/{{reviewId}}"
           }
         }
@@ -883,8 +1498,14 @@
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{accessToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -897,7 +1518,12 @@
           "name": "Get My Favorites",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/favorites/my?page=1&limit=10"
           }
         },
@@ -905,7 +1531,12 @@
           "name": "Check if Favorite",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/favorites/check/trip/1"
           }
         }
@@ -918,7 +1549,12 @@
           "name": "Get My Notifications",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/notifications?page=1&limit=10"
           }
         },
@@ -926,7 +1562,12 @@
           "name": "Get Unread Count",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/notifications/unread-count"
           }
         },
@@ -934,7 +1575,12 @@
           "name": "Mark Notification as Read",
           "request": {
             "method": "PATCH",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/notifications/1/read"
           }
         },
@@ -942,7 +1588,12 @@
           "name": "Mark All as Read",
           "request": {
             "method": "PATCH",
-            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/notifications/read-all"
           }
         }
@@ -953,12 +1604,27 @@
       "item": [
         {
           "name": "Create Article",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json(); if(json.data) pm.collectionVariables.set('articleId', json.data.id);"]}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json(); if(json.data) pm.collectionVariables.set('articleId', json.data.id);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -969,23 +1635,38 @@
         },
         {
           "name": "Get All Articles",
-          "request": { "method": "GET", "url": "{{baseUrl}}/articles?page=1&limit=10" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/articles?page=1&limit=10"
+          }
         },
         {
           "name": "Get Article by Slug",
-          "request": { "method": "GET", "url": "{{baseUrl}}/articles/slug/top-10-tourist-destinations-in-syria" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/articles/slug/top-10-tourist-destinations-in-syria"
+          }
         },
         {
           "name": "Get Article by ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/articles/{{articleId}}" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/articles/{{articleId}}"
+          }
         },
         {
           "name": "Update Article",
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -998,7 +1679,12 @@
           "name": "Delete Article",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/articles/{{articleId}}"
           }
         }
@@ -1011,7 +1697,12 @@
           "name": "Dashboard Stats",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/dashboard"
           }
         },
@@ -1019,7 +1710,12 @@
           "name": "Get All Users",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/users?page=1&limit=10&role=customer"
           }
         },
@@ -1027,7 +1723,12 @@
           "name": "Get User by ID",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/users/3"
           }
         },
@@ -1036,8 +1737,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              {"key": "Authorization", "value": "Bearer {{adminToken}}"},
-              {"key": "Content-Type", "value": "application/json"}
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1050,7 +1757,12 @@
           "name": "Toggle User Status",
           "request": {
             "method": "PATCH",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/users/3/toggle-status"
           }
         },
@@ -1058,7 +1770,12 @@
           "name": "Get Audit Logs",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/audit-logs?page=1&limit=20"
           }
         },
@@ -1066,7 +1783,12 @@
           "name": "Revenue Report",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/reports/revenue?group_by=month"
           }
         },
@@ -1074,7 +1796,12 @@
           "name": "Booking Report",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/reports/bookings"
           }
         },
@@ -1082,7 +1809,12 @@
           "name": "CRM - Customer Details",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{adminToken}}"}],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
             "url": "{{baseUrl}}/admin/crm/customers/3"
           }
         }
@@ -1093,7 +1825,10 @@
       "item": [
         {
           "name": "API Health",
-          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
         }
       ]
     }
