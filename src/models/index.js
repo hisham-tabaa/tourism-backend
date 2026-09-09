@@ -18,6 +18,7 @@ const Favorite = require('./Favorite');
 const Notification = require('./Notification');
 const AuditLog = require('./AuditLog');
 const Article = require('./Article');
+const OtpCode = require('./OtpCode');
 
 // ── Trip associations ──
 Category.hasMany(Trip, { foreignKey: 'category_id' });
@@ -85,6 +86,10 @@ AuditLog.belongsTo(User, { foreignKey: 'user_id' });
 User.hasMany(Article, { foreignKey: 'created_by', as: 'articles' });
 Article.belongsTo(User, { foreignKey: 'created_by', as: 'author' });
 
+// ── OTP associations ──
+User.hasMany(OtpCode, { foreignKey: 'user_id', onDelete: 'CASCADE' });
+OtpCode.belongsTo(User, { foreignKey: 'user_id' });
+
 module.exports = {
   sequelize,
   User,
@@ -106,4 +111,5 @@ module.exports = {
   Notification,
   AuditLog,
   Article,
+  OtpCode,
 };
