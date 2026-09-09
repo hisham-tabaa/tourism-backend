@@ -11,9 +11,9 @@ class OtpService {
   async issue(user, purpose) {
     const latest = await OtpCode.findOne({
       where: { user_id: user.id, purpose, consumed_at: null },
-      order: [['created_at', 'DESC']],
+      order: [['createdAt', 'DESC']],
     });
-    if (latest && Date.now() - new Date(latest.created_at).getTime() < RESEND_COOLDOWN_MS) {
+    if (latest && Date.now() - new Date(latest.createdAt).getTime() < RESEND_COOLDOWN_MS) {
       throw ApiError.tooMany('Please wait before requesting another code');
     }
 
@@ -35,7 +35,7 @@ class OtpService {
   async verify(user, purpose, code) {
     const record = await OtpCode.findOne({
       where: { user_id: user.id, purpose, consumed_at: null },
-      order: [['created_at', 'DESC']],
+      order: [['createdAt', 'DESC']],
     });
     if (!record || isExpired(record) || record.attempts >= MAX_ATTEMPTS) {
       throw ApiError.badRequest(INVALID_MESSAGE);
@@ -43,7 +43,8 @@ class OtpService {
 
     const matches = await bcrypt.compare(String(code), record.code_hash);
     if (!matches) {
-      await record.update({ attempts: record.attempts + 1 });
+      // Atomic SQL increment: concurrent wrong guesses must each count toward MAX_ATTEMPTS.
+      await record.increment('attempts');
       throw ApiError.badRequest(INVALID_MESSAGE);
     }
 
