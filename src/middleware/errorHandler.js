@@ -42,6 +42,7 @@ const errorHandler = (err, req, res, _next) => {
   res.status(error.statusCode).json({
     success: false,
     message: error.message,
+    ...(error.code && { code: error.code }),
     errors: error.errors.length > 0 ? error.errors : undefined,
     ...(process.env.NODE_ENV === 'development' && { stack: error.stack }),
   });
