@@ -15,6 +15,7 @@ const { sequelize } = require('./models');
 const logger = require('./utils/logger');
 const errorHandler = require('./middleware/errorHandler');
 const notificationService = require('./services/notification.service');
+const paymentService = require('./services/payment.service');
 
 // Import routes
 const authRoutes = require('./routes/auth.routes');
@@ -33,6 +34,11 @@ const articleRoutes = require('./routes/article.routes');
 const adminRoutes = require('./routes/admin.routes');
 
 const app = express();
+
+// Behind ngrok / a PaaS load balancer the real client IP arrives in X-Forwarded-For.
+// req.ip feeds the SamaPay cardHolderIPAddress field and the callback IP allowlist.
+app.set('trust proxy', 1);
+
 const server = http.createServer(app);
 
 // ── Socket.io Setup ──
@@ -154,6 +160,15 @@ const startServer = async () => {
       logger.info(`Server running on port ${PORT}`);
       logger.info(`Environment: ${process.env.NODE_ENV}`);
     });
+
+    // Sweep payments stuck in "initiated" (no callback within 10 min). 0 disables.
+    const timeoutCheckMs = parseInt(process.env.PAYMENT_TIMEOUT_CHECK_MS ?? '300000', 10);
+    if (timeoutCheckMs > 0) {
+      setInterval(() => {
+        paymentService.checkTimeouts().catch((err) => logger.error('checkTimeouts failed', err));
+      }, timeoutCheckMs).unref();
+      logger.info(`Payment timeout sweeper every ${timeoutCheckMs} ms`);
+    }
   } catch (error) {
     logger.error('Failed to start server:', error);
     process.exit(1);
