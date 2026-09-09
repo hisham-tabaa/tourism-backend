@@ -12,3 +12,4 @@ uploads/avatars/*
 *.log
 .claude/
 ANN/
+DEPLOY_ENV.txt
