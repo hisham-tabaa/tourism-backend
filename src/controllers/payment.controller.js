@@ -1,8 +1,9 @@
 const paymentService = require('../services/payment.service');
+const logger = require('../utils/logger');
 
 exports.initiate = async (req, res, next) => {
   try {
-    const result = await paymentService.initiatePayment(req.params.bookingId, req.user.id);
+    const result = await paymentService.initiatePayment(req.params.bookingId, req.user.id, req.ip);
     res.json({
       success: true,
       message: 'Payment initiated',
@@ -18,19 +19,30 @@ exports.initiate = async (req, res, next) => {
   }
 };
 
-exports.callback = async (req, res, next) => {
+// SamaPay's Merchant Kit expects {"responseCode":"OK"} on success and
+// {"responseCode":"KO"} when we could not process the notification (spec 3.7).
+// It retries until acknowledged, so this handler never falls through to the
+// generic error middleware — that would answer with a shape the gateway
+// cannot read and trigger endless retries.
+exports.callback = async (req, res) => {
+  const callbackIp = req.ip || req.connection?.remoteAddress;
   try {
-    const callbackIp = req.ip || req.connection.remoteAddress;
     const result = await paymentService.handleCallback(req.body, callbackIp);
     res.json(result);
   } catch (error) {
-    next(error);
+    logger.error('SamaPay callback rejected', {
+      message: error.message,
+      statusCode: error.statusCode,
+      idTransaction: req.body?.idTransaction,
+      callbackIp,
+    });
+    res.status(error.statusCode === 403 ? 403 : 200).json({ responseCode: 'KO' });
   }
 };
 
 exports.getStatus = async (req, res, next) => {
   try {
-    const payment = await paymentService.getByTransactionRef(req.params.transactionRef);
+    const payment = await paymentService.getByTransactionRef(req.params.transactionRef, req.user);
     res.json({ success: true, data: payment });
   } catch (error) {
     next(error);

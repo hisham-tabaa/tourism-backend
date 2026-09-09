@@ -1,18 +1,22 @@
 const { Payment, Booking, User, sequelize } = require('../models');
+const { Op } = require('sequelize');
 const ApiError = require('../utils/ApiError');
 const { generateTransactionRef, paginate, buildPaginationResponse } = require('../utils/helpers');
+const { formatSamaPayDate, formatAmount, normalizeBuyerIp } = require('../utils/samapay');
+const notificationService = require('./notification.service');
 const { v4: uuidv4 } = require('uuid');
 const logger = require('../utils/logger');
 
 class PaymentService {
-  // Initiate payment - prepare data for SamaPay redirect
-  async initiatePayment(bookingId, userId) {
+  // Initiate payment - prepare the Merchant Kit form for the browser to POST
+  async initiatePayment(bookingId, userId, clientIp = '') {
     const booking = await Booking.findOne({
       where: { id: bookingId, user_id: userId },
       include: [{ model: User }],
     });
     if (!booking) throw ApiError.notFound('Booking not found');
     if (booking.payment_status === 'paid') throw ApiError.badRequest('Booking already paid');
+    if (booking.status === 'cancelled') throw ApiError.badRequest('Booking is cancelled');
 
     const transactionRef = generateTransactionRef();
     const idempotencyKey = uuidv4();
@@ -35,24 +39,30 @@ class PaymentService {
 
     await booking.update({ payment_status: 'pending' });
 
-    // Build SamaPay form data
+    const now = formatSamaPayDate(new Date());
+
+    // Field names, order and constants come from SamaPay's own
+    // "Merchant Integration" Postman collection (Merchant Kit buyForm).
     const samaPayData = {
       pspId: process.env.SAMAPAY_PSP_ID,
       mpiId: process.env.SAMAPAY_MPI_ID,
       cardAcceptor: process.env.SAMAPAY_CARD_ACCEPTOR,
-      mcc: process.env.SAMAPAY_MCC,
       merchantKitId: process.env.SAMAPAY_MERCHANT_KIT_ID,
+      mcc: process.env.SAMAPAY_MCC,
       authenticationToken: process.env.SAMAPAY_AUTH_TOKEN,
-      transactionReference: transactionRef,
-      transactionAmount: booking.total_price.toString(),
       currency: booking.currency,
       language: booking.User?.preferred_language || 'ar',
+      countryCode: 'SYP',
+      transactionTypeIndicator: 'SS',
       callBackUrl: process.env.SAMAPAY_CALLBACK_URL,
       redirectBackUrl: `${process.env.SAMAPAY_REDIRECT_URL}?ref=${transactionRef}`,
-      cardHolderMailAddress: booking.User?.email || '',
+      transactionReference: transactionRef,
+      dateTimeBuyer: now,
+      dateTimeSIC: now,
+      transactionAmount: formatAmount(booking.total_price),
       cardHolderPhoneNumber: booking.User?.phone || '',
-      cardHolderIPAddress: '',
-      countryCode: 'SYR',
+      cardHolderIPAddress: normalizeBuyerIp(clientIp),
+      cardHolderMailAddress: booking.User?.email || '',
     };
 
     return {
@@ -88,10 +98,17 @@ class PaymentService {
       throw ApiError.notFound('Payment not found');
     }
 
-    // Idempotency check - already processed
+    // Idempotency check - already processed. SamaPay retries until it gets an
+    // acknowledgement, so a duplicate must still answer OK.
     if (payment.status === 'success' || payment.status === 'failed') {
       logger.info('Duplicate callback ignored', { idTransaction, existingStatus: payment.status });
-      return { status: 'OK', message: 'Already processed' };
+      return { responseCode: 'OK', message: 'Already processed' };
+    }
+
+    // Anything other than S/F is not a result we can act on (spec 3.7 → KO).
+    if (transactionStat !== 'S' && transactionStat !== 'F') {
+      logger.warn('Unknown transactionStat in callback', { idTransaction, transactionStat });
+      throw ApiError.badRequest('Unknown transaction status');
     }
 
     const t = await sequelize.transaction();
@@ -123,20 +140,32 @@ class PaymentService {
 
       await t.commit();
 
-      return { status: 'OK', message: `Payment ${newStatus}` };
+      // Fire-and-forget: a notification failure must never fail the gateway callback.
+      if (booking) {
+        const notify = newStatus === 'success'
+          ? notificationService.notifyPaymentSuccess(booking.user_id, booking.booking_ref, payment.amount)
+          : notificationService.notifyPaymentFailed(booking.user_id, booking.booking_ref);
+        notify.catch((err) => logger.error('Payment notification failed', { transactionRef: idTransaction, err }));
+      }
+
+      return { responseCode: 'OK', message: `Payment ${newStatus}` };
     } catch (error) {
       await t.rollback();
       throw error;
     }
   }
 
-  // Get payment status by transaction ref
-  async getByTransactionRef(transactionRef) {
+  // Get payment status by transaction ref. Customers only see their own payments;
+  // a foreign ref returns 404 so existence is not leaked.
+  async getByTransactionRef(transactionRef, requester) {
     const payment = await Payment.findOne({
       where: { transaction_ref: transactionRef },
       include: [{ model: Booking }],
     });
     if (!payment) throw ApiError.notFound('Payment not found');
+    if (requester?.role === 'customer' && payment.user_id !== requester.id) {
+      throw ApiError.notFound('Payment not found');
+    }
     return payment;
   }
 
@@ -203,7 +232,7 @@ class PaymentService {
     const timedOut = await Payment.findAll({
       where: {
         status: 'initiated',
-        created_at: { [require('sequelize').Op.lt]: timeoutThreshold },
+        created_at: { [Op.lt]: timeoutThreshold },
       },
     });
 
