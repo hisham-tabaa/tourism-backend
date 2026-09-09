@@ -218,6 +218,14 @@ class PaymentService {
       }
 
       await t.commit();
+
+      // Fire-and-forget, like the callback: the refund itself is already committed.
+      if (payment.Booking) {
+        notificationService
+          .notifyRefundProcessed(payment.user_id, payment.Booking.booking_ref, payment.refund_amount)
+          .catch((err) => logger.error('Refund notification failed', { paymentId, err }));
+      }
+
       return payment.reload();
     } catch (error) {
       await t.rollback();

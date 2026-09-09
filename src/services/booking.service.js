@@ -1,6 +1,8 @@
 const { Booking, Payment, Trip, Package, User, sequelize } = require('../models');
 const ApiError = require('../utils/ApiError');
 const { generateBookingRef, paginate, buildPaginationResponse } = require('../utils/helpers');
+const notificationService = require('./notification.service');
+const logger = require('../utils/logger');
 const { Op } = require('sequelize');
 
 class BookingService {
@@ -131,6 +133,20 @@ class BookingService {
 
       await booking.update(updates, { transaction: t });
       await t.commit();
+
+      // Fire-and-forget: a notification failure must not undo a committed status change.
+      let notify = null;
+      if (data.status === 'confirmed') {
+        notify = notificationService.notifyBookingConfirmed(booking.user_id, booking.booking_ref);
+      } else if (data.status === 'cancelled') {
+        notify = notificationService.notifyBookingCancelled(
+          booking.user_id, booking.booking_ref, data.cancellation_reason || '-'
+        );
+      }
+      if (notify) {
+        notify.catch((err) => logger.error('Booking notification failed', { bookingId: id, err }));
+      }
+
       return this.getById(id);
     } catch (error) {
       await t.rollback();
