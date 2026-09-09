@@ -61,7 +61,7 @@ Index: `(user_id, purpose)`.
 #### `src/services/auth.service.js` changes
 - `register(data)`: create user with `is_verified: false`; `otp.issue(user,'verify_email')`; `email.sendOtp(...)`; return `{ user }` only — **no tokens**.
 - `login(email, password)`: after password check and before issuing tokens, if `!user.is_verified` → throw `new ApiError(403, 'Email not verified', [], 'EMAIL_NOT_VERIFIED')`.
-- New `verifyEmail(email, code)`: find user by email (404 → generic 400 'Invalid or expired code'); if already verified → return tokens anyway (idempotent); `otp.verify(user,'verify_email',code)`; set `is_verified = true`; issue access + refresh tokens exactly as `login` does; return `{ user, accessToken, refreshToken }`.
+- New `verifyEmail(email, code)`: find user by email (not found → generic 400 'Invalid or expired code'); if already verified → 400 'Email already verified' (never issue tokens without a valid code); `otp.verify(user,'verify_email',code)`; set `is_verified = true`; issue access + refresh tokens exactly as `login` does; return `{ user, accessToken, refreshToken }`.
 - New `resendVerification(email)`: if user exists and not verified → `otp.issue` + `email.sendOtp`. Always resolve (controller returns 200 generic). 429 from `issue` is allowed to propagate.
 - New `forgotPassword(email)`: if user exists → `otp.issue(user,'reset_password')` + `email.sendOtp`. Always resolve (200 generic). 429 propagates.
 - New `resetPassword(email, code, newPassword)`: find user (404 → generic 400); `otp.verify(user,'reset_password',code)`; `user.password = newPassword; user.refresh_token = null; user.failed_login_attempts = 0; user.locked_until = null; await user.save()` (the existing `beforeUpdate` hook hashes it).
@@ -256,7 +256,7 @@ services:
     ports: ["3000:80"]
 volumes: { mysql_data: {}, uploads_data: {} }
 ```
-- `.env.docker.example` documents the compose-specific variables (`MYSQL_*` mirroring `DB_*`, `FRONTEND_URL=http://localhost:3000`, `APP_URL=http://localhost:5000`).
+- Compose reads the same `.env` as the app: `MYSQL_*` are derived from `DB_NAME` / `DB_USER` / `DB_PASS` in the compose file, plus one compose-only key `MYSQL_ROOT_PASSWORD`, all documented in `.env.example` (no separate `.env.docker.example`). `DB_USER` must not be `root` (the MySQL image rejects it).
 - Seed: `docker compose run --rm backend npm run seed`.
 - The existing `.env` keys are reused unchanged; compose only overrides `DB_HOST`.
 
